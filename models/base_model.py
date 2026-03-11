@@ -8,15 +8,17 @@ class BaseMessage(BaseModel):
     content: str
 
 class ChatResult(BaseModel):
-    message: str
-    usage: dict | None
+    message: BaseMessage
 
 class BaseChatModel(BaseModel, ABC):
     model_name: str
-    temperature: float = 0.5
+    system_instruction: str | None = None
+    temperature: float = 1
     max_tokens: int = 100
-    thinking_level: Literal["minimal", "low", "medium", "high"] = "low"
-    depth: int = 5
+    top_p: float | None = None
+    top_k: float | None = None
+    
+    # depth: int = 5
 
     @abstractmethod
     def _generate(self, message: list[BaseMessage]) -> ChatResult:

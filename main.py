@@ -6,8 +6,8 @@ load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 llm = GeminiLLM(
-    model_name= "gemini-flash-2.5-lite",
+    model_name= "gemini-2.5-flash-lite",
     api_key=api_key,
 )
 
-llm.invoke("Hi gemini")
+print(llm.invoke("Hi gemini"))

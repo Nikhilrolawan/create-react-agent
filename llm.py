@@ -24,4 +24,4 @@ while True:
         config=config,
     )
     history.append({"role": "model", "parts": [{"text": response.text}]})
-    print(f"gemini: {response.text}")
+    print(f"gemini: {response}")
