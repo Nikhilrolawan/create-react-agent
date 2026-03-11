@@ -22,6 +22,21 @@ Instead of answering immediately, the agent breaks problems down into steps, use
 - No frameworks. No magic. Just Python and an LLM API.
 
 ## How It Works
+```
+from llms.gemini import GeminiLLM
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+api_key = os.getenv("GEMINI_API_KEY")
+
+llm = GeminiLLM(
+    model_name= "gemini-2.5-flash-lite",
+    api_key=api_key,
+)
+
+print(llm.invoke("Hi gemini"))
+```
 
 ### 1. The Prompt drives everything
 The system prompt tells the LLM how to behave — to reason before acting, what tools are available, and what format to respond in.
